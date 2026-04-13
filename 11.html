@@ -2,36 +2,78 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Shaun 的个人主页</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaun 的个人空间</title>
     <style>
-        body { font-family: 'Microsoft YaHei', sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f4f7f6; }
-        header { background: #2c3e50; color: white; padding: 2rem; text-align: center; border-radius: 8px; }
-        .content { background: white; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        h2 { border-left: 5px solid #2c3e50; padding-left: 10px; color: #2c3e50; }
-        .resource-link { display: inline-block; background: #e67e22; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; margin: 5px 0; }
-        .resource-link:hover { background: #d35400; }
+        /* 这里就是你可以自定义的“样式” (CSS) */
+        :root {
+            --primary-color: #2563eb; /* 科技蓝 */
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+        }
+
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; }
+        
+        /* 顶部导航/头像区 */
+        .header { background: white; padding: 40px 20px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+        .header h1 { margin: 0; font-size: 2.5rem; color: var(--primary-color); }
+        .header p { color: #64748b; font-size: 1.1rem; }
+
+        /* 内容容器 */
+        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+        
+        /* 卡片样式 */
+        .section { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 25px; }
+        h2 { border-bottom: 2px solid var(--primary-color); display: inline-block; padding-bottom: 5px; margin-top: 0; }
+
+        /* 工作经历列表 */
+        .job-item { margin-bottom: 20px; }
+        .job-title { font-weight: bold; font-size: 1.2rem; color: #0f172a; }
+        .job-date { color: #94a3b8; font-size: 0.9rem; margin-bottom: 8px; }
+
+        /* 资源链接按钮 */
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn { background: var(--primary-color); color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; transition: 0.3s; }
+        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
+        .btn-secondary { background: #64748b; }
     </style>
 </head>
 <body>
 
-<header>
+<div class="header">
     <h1>Shaun</h1>
-    <p>数据产品经理 | 终身学习者</p>
-</header>
+    <p>数据产品经理 | 资深数据分析专家</p>
+    <p>📍 坐标：上海 | 📧 邮箱：shaun@example.com</p>
+</div>
 
-<div class="content">
-    <h2>个人简介</h2>
-    <p>你好！我是 Shaun。我是一名深耕数据领域的专业人士，目前专注于 AI 时代的个人效率提升与数据产品建设。</p>
+<div class="container">
     
-    <h2>资源存放</h2>
-    <p>以下是我分享的一些资源：</p>
-    <ul>
-        <li><strong>PDF 资源：</strong> <a href="#">点击预览个人简历 (待上传)</a></li>
-        <li><strong>网盘链接：</strong> <a href="https://pan.baidu.com" class="resource-link" target="_blank">点击进入资源网盘</a></li>
-    </ul>
+    <div class="section">
+        <h2>个人简介</h2>
+        <p>深耕数据领域多年的 80 后职场人。擅长从 0 到 1 构建数据指标体系，在 AI 驱动的招聘平台及数据产品化方面有丰富经验。目前正在探索“超级个体”模式，致力于提升 AI 时代下的个人生产力。</p>
+    </div>
 
-    <h2>联系我</h2>
-    <p>可以通过微信或邮件与我取得联系，探讨关于 One-person Company 的任何想法。</p>
+    <div class="section">
+        <h2>核心经历</h2>
+        <div class="job-item">
+            <div class="job-title">某领先 AI 招聘平台 · 数据产品负责人</div>
+            <div class="job-date">2024 - 至今</div>
+            <ul>
+                <li>设计并落地了基于大模型的自动化简历筛选与初聊系统。</li>
+                <li>搭建了完整的业务监控指标体系，提升数据决策效率 40%。</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>资源与网盘</h2>
+        <p>这些是我整理的一些学习资料和 PDF 文档，欢迎取用：</p>
+        <div class="btn-group">
+            <a href="你的网盘链接" class="btn" target="_blank">📂 个人资源库 (网盘)</a>
+            <a href="你的其他链接" class="btn btn-secondary" target="_blank">🔗 常用工具推荐</a>
+        </div>
+    </div>
+
 </div>
 
 </body>
