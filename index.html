@@ -3,78 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shaun 的个人空间</title>
+    <title>Shaun's Personal Space</title>
     <style>
-        /* 这里就是你可以自定义的“样式” (CSS) */
         :root {
-            --primary-color: #2563eb; /* 科技蓝 */
-            --bg-color: #f8fafc;
-            --text-color: #1e293b;
+            --sidebar-bg: #1e293b; /* 深色侧边栏 */
+            --main-bg: #f1f5f9;    /* 浅灰色背景 */
+            --accent-color: #3b82f6; /* 亮蓝色点缀 */
+            --text-main: #334155;
         }
 
-        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg-color); color: var(--text-color); margin: 0; padding: 0; }
-        
-        /* 顶部导航/头像区 */
-        .header { background: white; padding: 40px 20px; text-align: center; border-bottom: 1px solid #e2e8f0; }
-        .header h1 { margin: 0; font-size: 2.5rem; color: var(--primary-color); }
-        .header p { color: #64748b; font-size: 1.1rem; }
+        body { display: flex; font-family: 'PingFang SC', sans-serif; margin: 0; background: var(--main-bg); color: var(--text-main); }
 
-        /* 内容容器 */
-        .container { max-width: 900px; margin: 30px auto; padding: 0 20px; }
-        
-        /* 卡片样式 */
-        .section { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 25px; }
-        h2 { border-bottom: 2px solid var(--primary-color); display: inline-block; padding-bottom: 5px; margin-top: 0; }
+        /* 侧边栏样式 */
+        .sidebar {
+            width: 260px;
+            background: var(--sidebar-bg);
+            color: white;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+        }
 
-        /* 工作经历列表 */
-        .job-item { margin-bottom: 20px; }
-        .job-title { font-weight: bold; font-size: 1.2rem; color: #0f172a; }
-        .job-date { color: #94a3b8; font-size: 0.9rem; margin-bottom: 8px; }
+        .sidebar h1 { font-size: 1.5rem; margin-bottom: 30px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
 
-        /* 资源链接按钮 */
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
-        .btn { background: var(--primary-color); color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; transition: 0.3s; }
-        .btn:hover { opacity: 0.8; transform: translateY(-2px); }
-        .btn-secondary { background: #64748b; }
+        .nav-link {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 0;
+            transition: 0.3s;
+            display: block;
+            font-size: 1rem;
+        }
+
+        .nav-link:hover { color: var(--accent-color); padding-left: 10px; }
+
+        /* 主内容区 */
+        .main-content {
+            margin-left: 300px; /* 给侧边栏留出空间 */
+            padding: 40px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h2 { color: var(--sidebar-bg); border-left: 4px solid var(--accent-color); padding-left: 15px; }
+
+        .btn {
+            background: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* 移动端适配：当屏幕小时，隐藏侧边栏（简单处理） */
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: static; }
+            .main-content { margin-left: 0; padding: 20px; }
+        }
     </style>
 </head>
 <body>
 
-<div class="header">
-    <h1>Shaun</h1>
-    <p>数据产品经理 | 资深数据分析专家</p>
-    <p>📍 坐标：上海 | 📧 邮箱：shaun@example.com</p>
-</div>
-
-<div class="container">
-    
-    <div class="section">
-        <h2>个人简介</h2>
-        <p>深耕数据领域多年的 80 后职场人。擅长从 0 到 1 构建数据指标体系，在 AI 驱动的招聘平台及数据产品化方面有丰富经验。目前正在探索“超级个体”模式，致力于提升 AI 时代下的个人生产力。</p>
+    <div class="sidebar">
+        <h1>Shaun</h1>
+        <nav>
+            <a href="#intro" class="nav-link">🏠 个人简介</a>
+            <a href="#experience" class="nav-link">💼 核心经历</a>
+            <a href="#resources" class="nav-link">📂 资源下载</a>
+            <a href="mailto:shaun@example.com" class="nav-link">📧 联系我</a>
+        </nav>
+        <div style="margin-top: auto; color: #475569; font-size: 0.8rem;">
+            © 2026 Shaun Built with ❤️
+        </div>
     </div>
 
-    <div class="section">
-        <h2>核心经历</h2>
-        <div class="job-item">
-            <div class="job-title">某领先 AI 招聘平台 · 数据产品负责人</div>
-            <div class="job-date">2024 - 至今</div>
+    <div class="main-content">
+        
+        <div class="card" id="intro">
+            <h2>关于我</h2>
+            <p>你好，我是 Shaun。一名专注于 AI 驱动数据产品的 80 后数据分析总监。我喜欢研究“一人公司”模式，并在数字领域构建属于自己的生产力系统。</p>
+        </div>
+
+        <div class="card" id="experience">
+            <h2>专业经历</h2>
+            <p><strong>数据产品总监 @ 某科技独角兽</strong></p>
             <ul>
-                <li>设计并落地了基于大模型的自动化简历筛选与初聊系统。</li>
-                <li>搭建了完整的业务监控指标体系，提升数据决策效率 40%。</li>
+                <li>负责 0 到 1 搭建数据中台。</li>
+                <li>利用 Gemini API 优化了 30% 的内部运营流程。</li>
             </ul>
         </div>
-    </div>
 
-    <div class="section">
-        <h2>资源与网盘</h2>
-        <p>这些是我整理的一些学习资料和 PDF 文档，欢迎取用：</p>
-        <div class="btn-group">
-            <a href="你的网盘链接" class="btn" target="_blank">📂 个人资源库 (网盘)</a>
-            <a href="你的其他链接" class="btn btn-secondary" target="_blank">🔗 常用工具推荐</a>
+        <div class="card" id="resources">
+            <h2>资源仓库</h2>
+            <p>这里存放着我整理的 PDF 手册和实用工具链接。</p>
+            <a href="https://pan.baidu.com" class="btn" target="_blank">进入我的网盘</a>
         </div>
-    </div>
 
-</div>
+    </div>
 
 </body>
 </html>
